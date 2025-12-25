@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #f97316;
+  --color-primary-hover: #ea580c;
+  
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    /* Updated to use text-gray-600 for a subtler look, avoiding dark black */
+    @apply bg-slate-100 dark:bg-linear-to-b dark:from-gray-950 dark:to-gray-900 min-h-screen text-gray-600 dark:text-gray-400 antialiased transition-colors duration-300;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    /* Headings can be slightly darker but still not pure black */
+    @apply text-gray-800 dark:text-gray-100 font-semibold transition-colors duration-300;
+  }
+}
