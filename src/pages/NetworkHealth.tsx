@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { 
   Activity, 
   AlertTriangle, 
-  ArrowUpCircle, 
   ChevronDown, 
-  ChevronUp, 
   Clock, 
   Server, 
   Database, 
@@ -15,7 +13,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChainIcon } from '../components/ChainIcon';
-import type { NetworkHealthResponse, SupportedChain, HealthModule } from '../types';
+import type { NetworkHealthResponse } from '../types';
 
 export const NetworkHealth = () => {
   const [data, setData] = useState<NetworkHealthResponse | null>(null);

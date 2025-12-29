@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowLeft, Copy, CheckCircle, Clock, Layers, ArrowRight, 
   ShieldCheck, XCircle, AlertTriangle, ExternalLink, 
-  ChevronDown, ChevronUp, Coins, Fuel, Wallet, Hash,
-  Zap, FileText, Key, Cpu, Activity, Database, Code,
+  ChevronDown, Coins, Fuel, Wallet, Hash,
+  Zap, Activity, Code,
   Loader2
 } from 'lucide-react';
 
@@ -719,13 +719,11 @@ const GasPaymentUserOp = ({
 
 const UserOpRow = ({ 
   userOp, 
-  index,
   smartAccountAddress,
   eoaOwnerAddress,
   nodeAddress
 }: { 
   userOp: UserOperation; 
-  index: number;
   smartAccountAddress?: string;
   eoaOwnerAddress?: string;
   nodeAddress?: string;
@@ -1335,11 +1333,10 @@ export const Details = () => {
                     </tr>
                   </thead>
                   <tbody className="bg-white/70 dark:bg-gray-900/70 divide-y divide-gray-100 dark:divide-gray-800">
-                    {data.userOps.slice(1).map((userOp, index) => (
+                    {data.userOps.slice(1).map((userOp) => (
                       <UserOpRow 
                         key={userOp.userOpHash} 
                         userOp={userOp} 
-                        index={index + 1} 
                         smartAccountAddress={data.paymentInfo.sender}
                         eoaOwnerAddress={data.paymentInfo.eoa}
                         nodeAddress={data.node}
